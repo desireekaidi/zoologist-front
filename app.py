@@ -24,8 +24,10 @@ body_mass_g = st.number_input("Body mass (g)", value=3950.0)
 # Sex of the penguin
 sex = st.selectbox("Sex", ["Male", "Female"])
 
-# URL of the local API
-url = "http://localhost:8000/predict"
+
+# URL of the API, read from the Streamlit secrets
+url = f"{st.secrets['API_URL']}/predict"
+
 
 # Parameters to send to the API
 params = {
